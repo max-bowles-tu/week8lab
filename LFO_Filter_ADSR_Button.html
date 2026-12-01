@@ -6,7 +6,6 @@
   </head>
   <body>
     <button id="Start1">Start1</button>
-
     <input
       id="freq"
       type="range"
@@ -14,7 +13,7 @@
       max="40"
       step="0.1"
       value="0.1"
-    /><label id="CutOff_Display">CutOff_Range</label>
+    /><label id="CutOff_Display1">CutOff_Range1</label>
     <input
       id="rate"
       type="range"
@@ -22,7 +21,43 @@
       max="10"
       step="0.001"
       value="3"
-    /><label id="Rate_Display">Rate_Range</label>
+    /><label id="Rate_Display1">Rate_Range1</label>
+    <br />
+    <button id="Start2">Start2</button>
+    <input
+      id="freq"
+      type="range"
+      min="1"
+      max="40"
+      step="0.1"
+      value="0.1"
+    /><label id="CutOff_Display2">CutOff_Range2</label>
+    <input
+      id="rate"
+      type="range"
+      min="0.125"
+      max="10"
+      step="0.001"
+      value="3"
+    /><label id="Rate_Display2">Rate_Range2</label>
+    <br />
+    <button id="Start3">Start3</button>
+    <input
+      id="freq"
+      type="range"
+      min="1"
+      max="40"
+      step="0.1"
+      value="0.1"
+    /><label id="CutOff_Display3">CutOff_Range3</label>
+    <input
+      id="rate"
+      type="range"
+      min="0.125"
+      max="10"
+      step="0.001"
+      value="3"
+    /><label id="Rate_Display3">Rate_Range3</label>
 
     <script>
       const adsrSwell = function () {
@@ -42,7 +77,7 @@
 
       // 2. Create the main audio source (e.g., a sawtooth wave)
       const mainOsc = new OscillatorNode(ctx);
-      mainOsc.type = "triangle";
+      mainOsc.type = "sine";
 
       // 3. Create the Low-Pass Filter
       const lpFilter = new BiquadFilterNode(ctx);
@@ -82,19 +117,49 @@
       slider1.addEventListener("input", () => {
         ctx.resume();
         lfoDepth.gain.value = 100 * Number(slider1.value);
-        document.querySelector("#CutOff_Display").textContent = slider1.value;
+        document.querySelector("#CutOff_Display1").textContent = slider1.value;
       });
 
       const slider2 = document.querySelector("#rate");
       slider2.addEventListener("input", () => {
         ctx.resume();
         lfo.frequency.value = Number(slider2.value);
-        document.querySelector("#Rate_Display").textContent = slider2.value;
+        document.querySelector("#Rate_Display1").textContent = slider2.value;
+      });
+      const slider3 = document.querySelector("#freq");
+      slider3.addEventListener("input", () => {
+        ctx.resume();
+        lfoDepth.gain.value = 100 * Number(slider3.value);
+        document.querySelector("#CutOff_Display1").textContent = slider3.value;
       });
 
-      const theClickButton = document.querySelector("#Start1");
+      const slider4 = document.querySelector("#rate");
+      slider4.addEventListener("input", () => {
+        ctx.resume();
+        lfo.frequency.value = Number(slider4.value);
+        document.querySelector("#Rate_Display1").textContent = slider4.value;
+      });
+      const slider5 = document.querySelector("#freq");
+      slider5.addEventListener("input", () => {
+        ctx.resume();
+        lfoDepth.gain.value = 100 * Number(slider5.value);
+        document.querySelector("#CutOff_Display1").textContent = slider5.value;
+      });
 
-      theClickButton.addEventListener("click", adsrSwell);
+      const slider6 = document.querySelector("#rate");
+      slider6.addEventListener("input", () => {
+        ctx.resume();
+        lfo.frequency.value = Number(slider6.value);
+        document.querySelector("#Rate_Display1").textContent = slider6.value;
+      });
+
+      const theClickButton1 = document.querySelector("#Start1");
+      const theClickButton2 = document.querySelector("#Start2");
+      const theClickButton3 = document.querySelector("#Start3");
+
+      theClickButton1.addEventListener("click", adsrSwell);
+      theClickButton2.addEventListener("click", adsrSwell);
+      theClickButton3.addEventListener("click", adsrSwell);
     </script>
   </body>
 </html>
